@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Text Summarizer</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>📝 AI Text Summarizer</h1>
+      <p class="subtitle">
+        Convert long text into a short and meaningful summary.
+      </p>
+
+      <form method="POST">
+        <textarea
+          name="text"
+          placeholder="Paste your text here..."
+          required
+        ></textarea>
+        <button type="submit">Summarize</button>
+      </form>
+
+      {% if summary %}
+      <div class="result">
+        <h2>Summary</h2>
+        <p>{{ summary }}</p>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
